@@ -80,7 +80,10 @@ function addRock(x,z,scale=1){
 for(let i=0;i<430;i++){
  const a=rand()*Math.PI*2,r=35+Math.sqrt(rand())*(ISLAND_RADIUS-95);
  const x=Math.cos(a)*r,z=Math.sin(a)*r;
- if(Math.hypot(x,z)<ISLAND_RADIUS-55)addTree(x,z,.75+rand()*.65);
+ // Keep trees on dry ground only; the ocean surface is at y = -7.
+ const groundY=terrainHeight(x,z);
+ const isDryLand=groundY>-6.2;
+ if(isDryLand&&Math.hypot(x,z)<ISLAND_RADIUS-55)addTree(x,z,.75+rand()*.65);
 }
 for(let i=0;i<175;i++){
  const a=rand()*Math.PI*2,r=45+Math.sqrt(rand())*(ISLAND_RADIUS-100);
