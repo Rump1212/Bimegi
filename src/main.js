@@ -173,6 +173,8 @@ function collect(){
 }
 function openInventory(){
  inventoryOpen=true;
+ renderInventory();
+ updateBelt();
  document.querySelector('#inventory-screen').style.display='grid';
  document.querySelector('#pause').style.display='none';
  if(document.pointerLockElement)document.exitPointerLock();
@@ -200,13 +202,19 @@ function craftAxe(){
 function craftTorch(){
  if(itemBag.craftedTorch){notify('Факел уже создан');return}
  if(player.wood<30){notify('Нужно 30 дерева (ткань добавим позже)');return}
- player.wood-=30;itemBag.craftedTorch=1;itemBag.torch++;notify('Факел создан и добавлен в пояс');updateUI();renderInventory();
+ player.wood-=30;itemBag.craftedTorch=1;itemBag.torch++;notify('Факел создан и добавлен в пояс');updateUI();renderInventory();updateBelt();
 }
 function renderInventory(){
  const grid=document.querySelector('#rust-grid');
- const entries=[['🪨','КАМЕНЬ',itemBag.rock],['🔥','ФАКЕЛ',itemBag.torch],['🪓','КАМЕННЫЙ ТОПОР',itemBag.axe]];
- grid.innerHTML=entries.filter(x=>x[2]>0).map(x=>'<div class="rust-slot"><span>'+x[0]+'</span><b>'+x[2]+'</b><small>'+x[1]+'</small></div>').join('')+
- Array.from({length:Math.max(0,24-entries.filter(x=>x[2]>0).length)},()=>'<div class="rust-slot empty"></div>').join('');
+ const items=[];
+ if(itemBag.rock>0)items.push(['🪨','КАМЕНЬ',itemBag.rock]);
+ if(itemBag.torch>0)items.push(['🔥','ФАКЕЛ',itemBag.torch]);
+ if(itemBag.axe>0)items.push(['🪓','КАМЕННЫЙ ТОПОР',itemBag.axe]);
+ if(player.wood>0)items.push(['🪵','ДЕРЕВО',player.wood]);
+ if(player.stone>0)items.push(['🪨','КАМЕНЬ РЕСУРС',player.stone]);
+ if(player.metal>0)items.push(['⛓','МЕТАЛЛ',player.metal]);
+ grid.innerHTML=items.slice(0,30).map(x=>'<div class="rust-slot"><span>'+x[0]+'</span><b>'+x[2]+'</b><small>'+x[1]+'</small></div>').join('')+
+ Array.from({length:Math.max(0,30-Math.min(items.length,30))},()=>'<div class="rust-slot empty"></div>').join('');
 }
 function onKey(e,down){
  if(down&&e.code==='Tab'&&started){e.preventDefault();e.stopPropagation();toggleInventory();return}
