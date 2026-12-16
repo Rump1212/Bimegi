@@ -9,3 +9,27 @@
 .craft-title{font-size:10px;letter-spacing:2px;color:#aebeb6;margin:24px 0 10px}
 #craft-axe{width:100%;padding:14px;background:#a6c5a9;color:#102019;border:0;border-radius:4px;font-weight:800;font-size:10px;letter-spacing:1px;cursor:pointer}
 #craft-axe:hover{background:#c0ddc2}
+
+/* Rust-inspired full inventory */
+#inventory-screen{z-index:10;padding:18px;background:rgba(7,12,14,.78);backdrop-filter:blur(4px)}
+.rust-inventory{width:min(1060px,96vw);max-height:94vh;overflow:auto;padding:20px;background:linear-gradient(145deg,rgba(42,48,48,.98),rgba(22,28,29,.99));border:1px solid #68716c;box-shadow:0 24px 90px #000b;color:#e5e8e4}
+.rust-inv-top{display:flex;align-items:center;gap:18px;border-bottom:1px solid #58615c;padding-bottom:14px;margin-bottom:16px;letter-spacing:2px}
+.rust-inv-top strong{font-size:17px}.rust-inv-top span{font-size:9px;color:#aab3ad;flex:1}
+#close-inventory{border:1px solid #68716c;background:#303938;color:#fff;padding:7px 11px;cursor:pointer}
+.rust-inv-layout{display:grid;grid-template-columns:190px minmax(330px,1fr) 230px;gap:14px}
+.rust-inv-layout h3{font-size:10px;letter-spacing:2px;color:#b9c1bb;margin:0 0 12px}
+.equipment,.main-inventory,.crafting{background:rgba(0,0,0,.18);border:1px solid #4d5751;padding:13px;min-width:0}
+.paper-doll{height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:radial-gradient(ellipse,#65716a55,transparent 70%)}
+.paper-doll div{display:grid;place-items:center;color:#d7ddd8;font-size:9px;letter-spacing:1px;border:1px solid #87918a;background:#515b55}
+.doll-head{width:45px;height:45px;border-radius:4px}.doll-body{width:78px;height:75px}.doll-legs{width:65px;height:48px}
+.equip-slots{display:grid;gap:5px;margin-top:8px}.equip-slots div{display:flex;justify-content:space-between;padding:7px;background:#ffffff0b;font-size:9px;color:#aeb8b1}.equip-slots b{color:#e5e8e4}
+.rust-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.rust-slot{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(145deg,#59615c,#353d39);border:1px solid #7a837c;min-width:0}
+.rust-slot span{font-size:clamp(18px,3vw,27px)}.rust-slot b{position:absolute;right:5px;bottom:4px;font-size:11px}.rust-slot small{font-size:7px;letter-spacing:.5px;color:#d2d8d2;text-align:center}.rust-slot.empty{background:#ffffff08;border:1px solid #ffffff17}
+.resource-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:9px;color:#b9c2bb}.resource-strip b{color:white;margin-left:4px}
+.crafting{display:flex;flex-direction:column;gap:8px}.crafting button{display:flex;flex-direction:column;gap:5px;text-align:left;padding:12px;background:#414b45;border:1px solid #78847b;color:#f0f3ef;font-weight:700;font-size:10px;cursor:pointer}.crafting button:hover{background:#59675d}.crafting button small{font-size:8px;color:#c0c9c1;font-weight:400}.crafting p{font-size:9px;line-height:1.5;color:#9da9a0}
+.belt-label{display:flex;justify-content:space-between;margin:17px 0 7px;font-size:9px;letter-spacing:2px;color:#b9c2bb}.belt-label span{font-size:8px;color:#89968d}
+.rust-belt{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:570px;margin:auto}
+.belt-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:1.18;background:#252e2a;border:1px solid #59645d}
+.belt-slot.selected{border:2px solid #d5d9c7;background:#465249}.belt-slot kbd{position:absolute;top:4px;left:5px;font-size:9px;color:#c2cbc3}.belt-slot span{font-size:23px}.belt-slot small{font-size:8px;color:#c0c8c1}
+@media(max-width:760px){.rust-inv-layout{grid-template-columns:1fr 1.5fr}.crafting{grid-column:1/-1}.equipment{display:none}.rust-inventory{padding:12px}.rust-slot small{font-size:6px}}
