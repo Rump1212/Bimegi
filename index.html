@@ -49,6 +49,24 @@
     <div id="start-screen"><div class="start-card"><div class="eyebrow">ПЕРВЫЙ ПРОТОТИП · 0.1</div><h1>RAMP</h1><p>ОСТРОВ ЖДЁТ.</p><div class="start-info">Огромный остров 1.3 км · Вид от первого лица · Одиночный режим</div><button id="start">НАЧАТЬ ВЫЖИВАНИЕ</button><small>Для управления используй клавиатуру и мышь</small></div></div>
     <div id="pause"><div class="pause-card"><h2>ПАУЗА</h2><p>Нажми ESC, чтобы вернуться в игру</p><button id="resume">ПРОДОЛЖИТЬ</button></div></div>
   </div>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module">
+    const loader = document.querySelector('#loading');
+    const showBootError = (error) => {
+      console.error('RAMP startup error:', error);
+      loader.style.display = 'flex';
+      loader.innerHTML = '<strong>RAMP — ОШИБКА ЗАПУСКА</strong><span style="max-width:560px;padding:18px;text-align:center;letter-spacing:0;line-height:1.5;color:#ffd2c9">Не удалось загрузить игру. Обнови страницу через Ctrl+F5. Если ошибка повторится, открой F12 → Console и пришли красное сообщение.</span>';
+    };
+    try {
+      await import('./src/main.js');
+    } catch (error) {
+      showBootError(error);
+    }
+    window.addEventListener('error', (event) => {
+      if (loader.style.display !== 'none') showBootError(event.error || event.message);
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      if (loader.style.display !== 'none') showBootError(event.reason);
+    });
+  </script>
 </body>
 </html>
