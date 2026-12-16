@@ -228,6 +228,7 @@ function updateBelt(){
  });
  refreshHeldItem();
 }
+updateBelt();
 document.querySelector('#craft-axe').addEventListener('click',craftAxe);
 document.querySelector('#craft-torch').addEventListener('click',craftTorch);
 document.querySelector('#close-inventory').addEventListener('click',closeInventory);
