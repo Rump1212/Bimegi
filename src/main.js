@@ -23,6 +23,9 @@ const mats={
 const ISLAND_RADIUS=650;
 const PLAY_RADIUS=625;
 const resources=[];
+const worldColliders=[];
+const PLAYER_RADIUS=0.48;
+const PLAYER_HEIGHT=1.8;
 let seed=9321;
 function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function terrainHeight(x,z){
@@ -56,14 +59,18 @@ const ocean=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),mats.water);
 ocean.rotation.x=-Math.PI/2;ocean.position.y=-7;scene.add(ocean);
 
 function addTree(x,z,scale=1){
- const g=new THREE.Group();g.position.set(x,terrainHeight(x,z)-1,z);g.scale.setScalar(scale);
+ const groundY=terrainHeight(x,z);
+ const g=new THREE.Group();g.position.set(x,groundY-1,z);g.scale.setScalar(scale);
+ worldColliders.push({type:'circle',x,z,radius:0.95*scale,minY:groundY-1,maxY:groundY+7});
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.65,.95,8,6),mats.trunk);trunk.position.y=4;g.add(trunk);
  const crown=new THREE.Mesh(new THREE.ConeGeometry(4.5,11,7),mats.leaf);crown.position.y=10;g.add(crown);
  const crown2=new THREE.Mesh(new THREE.ConeGeometry(3.4,8,7),mats.leaf2);crown2.position.y=15;g.add(crown2);
  scene.add(g);resources.push({object:g,type:'wood',amount:Math.round(55*scale),label:'Дерево'});
 }
 function addRock(x,z,scale=1){
- const g=new THREE.Group();g.position.set(x,terrainHeight(x,z),z);g.scale.setScalar(scale);
+ const groundY=terrainHeight(x,z);
+ const g=new THREE.Group();g.position.set(x,groundY,z);g.scale.setScalar(scale);
+ worldColliders.push({type:'circle',x,z,radius:4.5*scale,minY:groundY-3*scale,maxY:groundY+3*scale});
  const body=new THREE.Mesh(new THREE.DodecahedronGeometry(3.2,0),mats.rock);body.scale.set(1.35,.8,1);g.add(body);
  const shard=new THREE.Mesh(new THREE.DodecahedronGeometry(1.6,0),mats.metal);shard.position.set(3,.8,1);g.add(shard);
  scene.add(g);resources.push({object:g,type:'stone',amount:Math.round(42*scale),label:'Камень'});
@@ -87,7 +94,11 @@ for(let i=0;i<54;i++){
  b.scale.y=1.6;b.rotation.y=rand()*Math.PI;scene.add(b);
 }
 // Small abandoned ranger outpost near the eastern coast.
-function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m}
+function box(w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);
+ worldColliders.push({type:'box',x,z,halfX:w/2,halfZ:d/2,minY:y-h/2,maxY:y+h/2});
+ return m;
+}
 const campX=210,campZ=-155,campY=terrainHeight(campX,campZ);
 box(25,1,20,mats.wood,campX,campY+1,campZ);
 for(const [dx,dz] of [[-11,-8],[11,-8],[-11,8],[11,8]])box(1.4,10,1.4,mats.trunk,campX+dx,campY+6,campZ+dz);
@@ -231,6 +242,30 @@ document.querySelector('#start').addEventListener('click',()=>{
 });
 document.querySelector('#resume').addEventListener('click',()=>renderer.domElement.requestPointerLock());
 
+function collidesAt(x,z){
+ const baseY=terrainHeight(x,z)+player.y;
+ const topY=baseY+PLAYER_HEIGHT;
+ for(const obstacle of worldColliders){
+  if(topY<=obstacle.minY||baseY>=obstacle.maxY)continue;
+  if(obstacle.type==='circle'){
+   const minDistance=PLAYER_RADIUS+obstacle.radius;
+   const dx=x-obstacle.x,dz=z-obstacle.z;
+   if(dx*dx+dz*dz<minDistance*minDistance)return true;
+  }else{
+   const nearestX=Math.max(obstacle.x-obstacle.halfX,Math.min(x,obstacle.x+obstacle.halfX));
+   const nearestZ=Math.max(obstacle.z-obstacle.halfZ,Math.min(z,obstacle.z+obstacle.halfZ));
+   const dx=x-nearestX,dz=z-nearestZ;
+   if(dx*dx+dz*dz<PLAYER_RADIUS*PLAYER_RADIUS)return true;
+  }
+ }
+ return false;
+}
+function movePlayer(dx,dz){
+ const nextX=player.x+dx;
+ if(!collidesAt(nextX,player.z))player.x=nextX;
+ const nextZ=player.z+dz;
+ if(!collidesAt(player.x,nextZ))player.z=nextZ;
+}
 function update(dt){
  if(locked){
   const forward=new THREE.Vector3(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y));
@@ -240,7 +275,7 @@ function update(dt){
   if(keys.KeyD)move.add(right);if(keys.KeyA)move.sub(right);
   if(move.lengthSq()>0){
    move.normalize().multiplyScalar((keys.ShiftLeft||keys.ShiftRight?15:8)*dt);
-   player.x+=move.x;player.z+=move.z;
+   movePlayer(move.x,move.z);
   }
   const dist=Math.hypot(player.x,player.z);
   if(dist>PLAY_RADIUS){player.x*=PLAY_RADIUS/dist;player.z*=PLAY_RADIUS/dist}
