@@ -99,8 +99,11 @@ box(13,1,13,mats.metal,towerX,towerY+32,towerZ);
 box(1,9,1,mats.metal,towerX,towerY+37,towerZ);
 
 const player={x:0,z:0,y:0,vy:0,health:100,food:100,water:100,wood:0,stone:0,metal:0};
+const itemBag={rock:1,torch:1,axe:0,craftedTorch:0};
+let selectedSlot=0;
 const keys={};let started=false,locked=false,inventoryOpen=false,lastTick=performance.now(),noticeTimer=0;
-const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);\nlet targetRefresh=0,currentTarget=null;
+const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
+let targetRefresh=0,currentTarget=null;
 function updateUI(){
  for(const k of ['health','food','water']){
   document.getElementById(k).textContent=Math.round(player[k]);
@@ -129,23 +132,62 @@ function collect(){
  resources.splice(resources.indexOf(item),1);
  notify('+'+item.amount+' · '+item.label);updateUI();
 }
-function toggleInventory(){\n inventoryOpen=!inventoryOpen;\n document.querySelector('#inventory-screen').style.display=inventoryOpen?'grid':'none';\n if(inventoryOpen){if(document.pointerLockElement)document.exitPointerLock();document.querySelector('#pause').style.display='none';}\n else if(started)renderer.domElement.requestPointerLock();\n}\ndocument.querySelector('#craft-axe').addEventListener('click',craftAxe);\nfunction craftAxe(){
- if(player.wood<80||player.stone<35){notify('Для каменного топора нужно 80 дерева и 35 камня');return}
- player.wood-=80;player.stone-=35;notify('Каменный топор создан — скоро добавим его в руки и усилим добычу');updateUI();
+function openInventory(){
+ inventoryOpen=true;
+ document.querySelector('#inventory-screen').style.display='grid';
+ document.querySelector('#pause').style.display='none';
+ if(document.pointerLockElement)document.exitPointerLock();
+}
+function closeInventory(){
+ inventoryOpen=false;
+ document.querySelector('#inventory-screen').style.display='none';
+ if(started)renderer.domElement.requestPointerLock();
+}
+function toggleInventory(){if(inventoryOpen)closeInventory();else openInventory();}
+function updateBelt(){
+ document.querySelectorAll('.belt-slot').forEach((el,i)=>el.classList.toggle('selected',i===selectedSlot));
+}
+document.querySelector('#craft-axe').addEventListener('click',craftAxe);
+document.querySelector('#craft-torch').addEventListener('click',craftTorch);
+document.querySelector('#close-inventory').addEventListener('click',closeInventory);
+function craftAxe(){
+ if(itemBag.axe){notify('Каменный топор уже создан');return}
+ if(player.wood<80||player.stone<35){notify('Нужно 80 дерева и 35 камня');return}
+ player.wood-=80;player.stone-=35;itemBag.axe=1;notify('Каменный топор создан');updateUI();renderInventory();
+}
+function craftTorch(){
+ if(itemBag.craftedTorch){notify('Факел уже создан');return}
+ if(player.wood<30){notify('Нужно 30 дерева (ткань добавим позже)');return}
+ player.wood-=30;itemBag.craftedTorch=1;itemBag.torch++;notify('Факел создан и добавлен в пояс');updateUI();renderInventory();
+}
+function renderInventory(){
+ const grid=document.querySelector('#rust-grid');
+ const entries=[['🪨','КАМЕНЬ',itemBag.rock],['🔥','ФАКЕЛ',itemBag.torch],['🪓','КАМЕННЫЙ ТОПОР',itemBag.axe]];
+ grid.innerHTML=entries.filter(x=>x[2]>0).map(x=>'<div class="rust-slot"><span>'+x[0]+'</span><b>'+x[2]+'</b><small>'+x[1]+'</small></div>').join('')+
+ Array.from({length:Math.max(0,24-entries.filter(x=>x[2]>0).length)},()=>'<div class="rust-slot empty"></div>').join('');
 }
 function onKey(e,down){
+ if(down&&e.code==='Tab'&&started){e.preventDefault();e.stopPropagation();toggleInventory();return}
+ if(down&&e.code==='Escape'&&started){
+  if(inventoryOpen){e.preventDefault();closeInventory();return}
+  if(locked){document.exitPointerLock();document.querySelector('#pause').style.display='grid';}
+  else if(document.querySelector('#pause').style.display==='grid'){renderer.domElement.requestPointerLock();}
+  return;
+ }
+ if(down&&/^Digit[1-6]$/.test(e.code)){selectedSlot=Number(e.code.slice(5))-1;updateBelt();}
  keys[e.code]=down;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(down&&e.code==='KeyE')collect();
- if(down&&e.code==='KeyC')craftAxe();\n if(down&&e.code==='Tab'&&started){e.preventDefault();toggleInventory();}
- if(down&&e.code==='Escape'&&started)document.querySelector('#pause').style.display=locked?'grid':'none';
+ if(down&&e.code==='KeyC')craftAxe();
 }
-addEventListener('keydown',e=>onKey(e,true));addEventListener('keyup',e=>onKey(e,false));
+addEventListener('keydown',e=>onKey(e,true),true);addEventListener('keyup',e=>onKey(e,false));
 renderer.domElement.addEventListener('click',()=>{if(started&&!locked)renderer.domElement.requestPointerLock()});
 document.addEventListener('pointerlockchange',()=>{
  locked=document.pointerLockElement===renderer.domElement;
- if(!locked&&started&&!inventoryOpen)document.querySelector('#pause').style.display='grid';
- else document.querySelector('#pause').style.display='none';
+ if(locked){document.querySelector('#pause').style.display='none';}
+ else if(started&&!inventoryOpen&&document.querySelector('#inventory-screen').style.display!=='grid'){
+  document.querySelector('#pause').style.display='grid';
+ }
 });
 document.addEventListener('mousemove',e=>{
  if(!locked)return;
