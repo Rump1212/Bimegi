@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b20">
+  <title>RAMP — Island Survival</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="loading"><div class="loader"></div><strong>RAMP</strong><span>Создаём остров...</span></div>
+  <div id="game">
+    <header class="topbar"><div class="brand">RAMP<span> SURVIVAL</span></div><div class="server">ОДИНОЧНЫЙ МИР <i></i></div></header>
+    <section class="status">
+      <div class="stat"><span>ЗДОРОВЬЕ</span><b id="health">100</b><div class="track"><i id="health-fill" class="health-fill"></i></div></div>
+      <div class="stat"><span>ЕДА</span><b id="food">100</b><div class="track"><i id="food-fill" class="food-fill"></i></div></div>
+      <div class="stat"><span>ВОДА</span><b id="water">100</b><div class="track"><i id="water-fill" class="water-fill"></i></div></div>
+    </section>
+    <div id="crosshair">+</div>
+    <div id="hint">Нажми <b>WASD</b> для движения · <b>Shift</b> бег · <b>Space</b> прыжок · <b>E</b> собрать ресурс</div>
+    <div id="interaction"></div>
+    <div class="bottom">
+      <div class="inventory"><div class="inv-title">РЕСУРСЫ</div><div class="resources"><div>🪵 <b id="wood">0</b><small>ДЕРЕВО</small></div><div>🪨 <b id="stone">0</b><small>КАМЕНЬ</small></div><div>⛓ <b id="metal">0</b><small>МЕТАЛЛ</small></div></div></div>
+      <div class="coords" id="coords">ОСТРОВ · 0 / 0</div>
+    </div>
+    <div id="notice"></div>
+    <div id="start-screen"><div class="start-card"><div class="eyebrow">ПЕРВЫЙ ПРОТОТИП · 0.1</div><h1>RAMP</h1><p>ОСТРОВ ЖДЁТ.</p><div class="start-info">Средний остров · Вид от первого лица · Одиночный режим</div><button id="start">НАЧАТЬ ВЫЖИВАНИЕ</button><small>Для управления используй клавиатуру и мышь</small></div></div>
+    <div id="pause"><div class="pause-card"><h2>ПАУЗА</h2><p>Нажми ESC, чтобы вернуться в игру</p><button id="resume">ПРОДОЛЖИТЬ</button></div></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
