@@ -110,6 +110,56 @@ for(const dx of [-5,5])for(const dz of [-5,5])box(.8,32,.8,mats.metal,towerX+dx,
 box(13,1,13,mats.metal,towerX,towerY+32,towerZ);
 box(1,9,1,mats.metal,towerX,towerY+37,towerZ);
 
+ 
+// Distinct exploration landmarks distributed across the island.
+function addWarehouse(x,z){
+ const y=terrainHeight(x,z), wall=mats.metal, dark=mats.roof;
+ // Four walls with a wide entrance on the front side.
+ box(30,8,1.2,wall,x,y+4,z-10);
+ box(1.2,8,20,wall,x-15,y+4,z);
+ box(1.2,8,20,wall,x+15,y+4,z);
+ box(10,8,1.2,wall,x-10,y+4,z+10);
+ box(10,8,1.2,wall,x+10,y+4,z+10);
+ box(32,1.2,22,dark,x,y+8.5,z);
+ for(const dx of [-13,13])for(const dz of [-8,8]){
+  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.35,.35,.35),new THREE.MeshStandardMaterial({color:0xd6c18a,emissive:0x66502a}));
+  lamp.position.set(x+dx,y+7.5,z+dz);scene.add(lamp);
+ }
+}
+function addShack(x,z,rotation=0){
+ const y=terrainHeight(x,z), g=new THREE.Group();
+ const wood=new THREE.MeshStandardMaterial({color:0x66503a,roughness:1});
+ const sheet=new THREE.MeshStandardMaterial({color:0x555d5b,roughness:1});
+ const parts=[
+  [0,1.5,-3,7,3,.35,wood],[0,1.5,3,7,3,.35,wood],
+  [-3.5,1.5,0,.35,3,6,wood],[3.5,1.5,0,.35,3,6,wood],
+  [0,3.2,0,8,.35,7,sheet],[0,.12,0,7,.2,6,wood]
+ ];
+ for(const [px,py,pz,w,h,d,mat] of parts){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  mesh.position.set(px,py,pz);g.add(mesh);
+ }
+ g.position.set(x,y,z);g.rotation.y=rotation;scene.add(g);
+ // Approximate solid collision footprint for the shack.
+ worldColliders.push({type:'box',x,z,halfX:4,halfZ:3.5,minY:y,maxY:y+3.2});
+}
+function addRuins(x,z){
+ const y=terrainHeight(x,z), stone=new THREE.MeshStandardMaterial({color:0x77766d,roughness:1});
+ for(const [dx,dz,h,w] of [[-7,-5,5,1.3],[7,-5,3.5,1.3],[-7,5,4,1.3],[7,5,6,1.3]]){
+  const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,1.2),stone);
+  p.position.set(x+dx,y+h/2,z+dz);scene.add(p);
+  worldColliders.push({type:'box',x:x+dx,z:z+dz,halfX:w/2,halfZ:.6,minY:y,maxY:y+h});
+ }
+ const lintel=new THREE.Mesh(new THREE.BoxGeometry(15,1.2,1.4),stone);
+ lintel.position.set(x,y+5.8,z-5);scene.add(lintel);
+ worldColliders.push({type:'box',x,z:z-5,halfX:7.5,halfZ:.7,minY:y+5.2,maxY:y+6.4});
+}
+// Keep landmarks separated from the starting area and each other.
+addWarehouse(365,115);
+addShack(-390,-170,.35);
+addShack(80,390,-.25);
+addRuins(-110,-390);
+
 const player={x:0,z:0,y:0,vy:0,health:100,food:100,water:100,wood:0,stone:0,metal:0};
 const itemBag={rock:1,torch:1,axe:0,craftedTorch:0};
 let selectedSlot=0;
