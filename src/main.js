@@ -101,6 +101,26 @@ box(1,9,1,mats.metal,towerX,towerY+37,towerZ);
 const player={x:0,z:0,y:0,vy:0,health:100,food:100,water:100,wood:0,stone:0,metal:0};
 const itemBag={rock:1,torch:1,axe:0,craftedTorch:0};
 let selectedSlot=0;
+// Simple low-poly first-person starter items, attached to the camera.
+const viewItems=new THREE.Group();
+camera.add(viewItems);
+const heldRock=new THREE.Group();
+const rockMesh=new THREE.Mesh(new THREE.DodecahedronGeometry(.16,0),new THREE.MeshStandardMaterial({color:0x858780,roughness:1}));
+rockMesh.scale.set(1.15,.82,.72);heldRock.add(rockMesh);
+heldRock.position.set(.42,-.34,-.72);heldRock.rotation.set(-.35,.2,-.25);viewItems.add(heldRock);
+const heldTorch=new THREE.Group();
+const torchHandle=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.48,6),new THREE.MeshStandardMaterial({color:0x765034}));
+torchHandle.rotation.x=-.25;torchHandle.position.y=-.16;heldTorch.add(torchHandle);
+const torchCloth=new THREE.Mesh(new THREE.ConeGeometry(.075,.2,6),new THREE.MeshStandardMaterial({color:0x8c784b}));
+torchCloth.position.set(0,.12,0);heldTorch.add(torchCloth);
+const torchGlow=new THREE.PointLight(0xffa64a,0,5);torchGlow.position.set(0,.18,0);heldTorch.add(torchGlow);
+heldTorch.position.set(.4,-.35,-.72);heldTorch.rotation.set(-.25,.1,-.12);viewItems.add(heldTorch);
+function refreshHeldItem(){
+ heldRock.visible=selectedSlot===0;
+ heldTorch.visible=selectedSlot===1;
+ torchGlow.intensity=selectedSlot===1?1.2:0;
+}
+refreshHeldItem();
 const keys={};let started=false,locked=false,inventoryOpen=false,lastTick=performance.now(),noticeTimer=0;
 const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
 let targetRefresh=0,currentTarget=null;
@@ -146,6 +166,9 @@ function closeInventory(){
 function toggleInventory(){if(inventoryOpen)closeInventory();else openInventory();}
 function updateBelt(){
  document.querySelectorAll('.belt-slot').forEach((el,i)=>el.classList.toggle('selected',i===selectedSlot));
+ refreshHeldItem();
+ const slots=document.querySelectorAll('.belt-slot');
+ if(slots[2]&&itemBag.axe){slots[2].querySelector('span').textContent='🪓';slots[2].querySelector('small').textContent='ТОПОР';}
 }
 document.querySelector('#craft-axe').addEventListener('click',craftAxe);
 document.querySelector('#craft-torch').addEventListener('click',craftTorch);
@@ -153,7 +176,7 @@ document.querySelector('#close-inventory').addEventListener('click',closeInvento
 function craftAxe(){
  if(itemBag.axe){notify('Каменный топор уже создан');return}
  if(player.wood<80||player.stone<35){notify('Нужно 80 дерева и 35 камня');return}
- player.wood-=80;player.stone-=35;itemBag.axe=1;notify('Каменный топор создан');updateUI();renderInventory();
+ player.wood-=80;player.stone-=35;itemBag.axe=1;notify('Каменный топор создан — слот 3');updateUI();renderInventory();updateBelt();
 }
 function craftTorch(){
  if(itemBag.craftedTorch){notify('Факел уже создан');return}
@@ -174,7 +197,7 @@ function onKey(e,down){
   else if(document.querySelector('#pause').style.display==='grid'){renderer.domElement.requestPointerLock();}
   return;
  }
- if(down&&/^Digit[1-6]$/.test(e.code)){selectedSlot=Number(e.code.slice(5))-1;updateBelt();}
+ if(down&&/^Digit[1-6]$/.test(e.code)){selectedSlot=Number(e.code.slice(5))-1;if(selectedSlot===2&&!itemBag.axe)selectedSlot=0;updateBelt();}
  keys[e.code]=down;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(down&&e.code==='KeyE')collect();
