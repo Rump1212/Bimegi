@@ -33,3 +33,42 @@
 .belt-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:1.18;background:#252e2a;border:1px solid #59645d}
 .belt-slot.selected{border:2px solid #d5d9c7;background:#465249}.belt-slot kbd{position:absolute;top:4px;left:5px;font-size:9px;color:#c2cbc3}.belt-slot span{font-size:23px}.belt-slot small{font-size:8px;color:#c0c8c1}
 @media(max-width:760px){.rust-inv-layout{grid-template-columns:1fr 1.5fr}.crafting{grid-column:1/-1}.equipment{display:none}.rust-inventory{padding:12px}.rust-slot small{font-size:6px}}
+
+/* RAMP inventory — Rust-like three-column layout */
+#inventory-screen{z-index:10;display:none;place-items:center;padding:22px;background:rgba(13,15,14,.68);backdrop-filter:blur(3px)}
+.rust-inventory{width:min(1510px,97vw);max-height:96vh;overflow:auto;padding:0 22px 18px;background:rgba(39,40,36,.94);border:1px solid rgba(200,195,177,.28);box-shadow:0 18px 80px #000b;color:#eee9dd}
+.rust-topline{height:58px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:0 -22px 14px;padding:0 22px;background:rgba(15,16,15,.55);border-bottom:1px solid #ffffff20}
+.rust-topline>span{font-size:13px;font-weight:900;letter-spacing:4px;color:#d0d0c7}.rust-topline strong{text-align:center;font-size:17px;letter-spacing:2px}.rust-topline button{justify-self:end;width:42px;height:38px;border:0;background:#ffffff16;color:#eee;font-size:25px;cursor:pointer}
+.rust-main-layout{display:grid;grid-template-columns:minmax(245px, .9fr) minmax(440px,1.35fr) minmax(260px,.9fr);gap:12px;min-height:570px}
+.rust-player-panel,.rust-items-panel,.rust-craft-panel{min-width:0;background:rgba(0,0,0,.19)}
+.rust-player-name{padding:9px 12px;font-size:13px;font-weight:900;letter-spacing:1.5px;background:#ffffff0b}.rust-player-name small{float:right;color:#a8a99d;font-size:9px}
+.rust-doll{height:365px;position:relative;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 58%,#a7a08a2b,transparent 65%);overflow:hidden}
+.doll-shadow{position:absolute;bottom:22px;width:150px;height:22px;border-radius:50%;background:#0007;filter:blur(8px)}
+.doll-head{position:absolute;top:24px;width:49px;height:58px;border-radius:42% 42% 38% 38%;background:linear-gradient(90deg,#554b40,#b19b7c 48%,#594d40);border:3px solid #292a26}
+.doll-head:before{content:"";position:absolute;top:22px;left:5px;width:33px;height:9px;background:#222521;border:2px solid #77766a}
+.doll-head i{position:absolute;top:-7px;left:-4px;width:51px;height:18px;border-radius:50% 50% 15% 15%;background:#292c29}
+.doll-neck{position:absolute;top:77px;width:22px;height:20px;background:#947d65}
+.doll-torso{position:absolute;top:89px;width:104px;height:142px;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);background:linear-gradient(90deg,#252b28,#69716a 48%,#252b28);border:2px solid #111}
+.doll-torso:after{content:"";position:absolute;left:48%;top:0;width:5px;height:100%;background:#9c9278}
+.doll-arm{position:absolute;top:99px;width:29px;height:143px;border-radius:12px;background:linear-gradient(90deg,#242824,#555b52);transform-origin:top}
+.doll-arm.left{left:calc(50% - 68px);transform:rotate(7deg)}.doll-arm.right{right:calc(50% - 68px);transform:rotate(-7deg)}
+.doll-leg{position:absolute;top:222px;width:43px;height:123px;background:linear-gradient(90deg,#242824,#55584e);border-radius:8px 8px 5px 5px}
+.doll-leg.left{left:calc(50% - 43px)}.doll-leg.right{right:calc(50% - 43px)}
+.doll-boot{position:absolute;top:333px;width:52px;height:23px;border-radius:5px 12px 4px 4px;background:#171a18}.doll-boot.left{left:calc(50% - 49px)}.doll-boot.right{right:calc(50% - 49px)}
+.protection-list{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:0 8px 8px}
+.protection-list div{display:grid;grid-template-columns:24px 1fr;align-items:center;padding:6px;background:#ffffff0c}.protection-list span{grid-row:span 2;color:#c5c6b7;font-size:18px}.protection-list b{font-size:12px}.protection-list small{font-size:7px;color:#a9aa9f;letter-spacing:.7px}
+.clothing-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px}
+.clothing-slots div{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#ffffff12;border:1px solid #ffffff25}.clothing-slots span{font-size:22px}.clothing-slots small{font-size:6px;color:#bbb8aa}
+.rust-items-panel{padding:12px;background:rgba(0,0,0,.15)}
+.rust-section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}.rust-section-title strong{font-size:17px}.rust-section-title span{font-size:7px;color:#a9a89d;text-align:right}
+.rust-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.rust-slot{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;background:linear-gradient(145deg,#77766b,#494a43);border:1px solid #a29d8b;box-shadow:inset 0 0 12px #0004}
+.rust-slot span{font-size:clamp(20px,2.4vw,34px);filter:drop-shadow(0 2px 2px #0008)}.rust-slot b{position:absolute;right:5px;bottom:4px;font-size:11px;text-shadow:0 1px 3px #000}.rust-slot small{position:absolute;left:3px;right:3px;bottom:3px;font-size:6px;letter-spacing:.3px;color:#eee8d8;text-align:center;text-shadow:0 1px 3px #000}.rust-slot.empty{background:#ffffff09;border:1px solid #ffffff17;box-shadow:none}
+.resource-strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:8px;color:#c5c1b4}.resource-strip b{color:#fff;margin-left:4px}
+.rust-craft-panel{padding:14px;background:rgba(0,0,0,.12);display:flex;flex-direction:column;gap:9px}.rust-craft-panel h3{margin:0;font-size:17px;letter-spacing:.5px}.quick-craft-note{padding:12px;background:#ffffff18;color:#d2cec1;font-size:11px;line-height:1.45}
+.rust-craft-panel button{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:3px;padding:10px;background:#55584e;border:1px solid #898879;color:#f0ecdf;cursor:pointer}.rust-craft-panel button:hover{background:#6b6d60}.rust-craft-panel button>span{grid-row:span 2;font-size:25px}.rust-craft-panel button b{font-size:9px}.rust-craft-panel button small{font-size:8px;color:#c7c4b8}.rust-craft-panel p{font-size:9px;line-height:1.5;color:#aaa99e}
+.belt-label{display:flex;justify-content:space-between;margin:13px 0 7px;font-size:9px;letter-spacing:2px;color:#c9c4b7}.belt-label span{color:#a7a396}
+.rust-belt{display:grid;grid-template-columns:repeat(6,minmax(0,82px));justify-content:center;gap:6px}
+.belt-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:1.15;background:#30332e;border:1px solid #77796d}.belt-slot.selected{border:2px solid #d5d3b8;background:#55584b}.belt-slot kbd{position:absolute;top:4px;left:5px;font-size:9px;color:#e3dfd1;background:none}.belt-slot span{font-size:25px}.belt-slot small{font-size:7px;color:#d0cbbb}
+@media(max-width:900px){.rust-main-layout{grid-template-columns:190px 1fr}.rust-craft-panel{grid-column:1/-1}.rust-doll{height:290px}.doll-leg{top:205px;height:90px}.doll-boot{top:287px}}
+@media(max-width:620px){#inventory-screen{padding:5px}.rust-inventory{padding:0 9px 12px;width:100%;max-height:98vh}.rust-topline{margin:0 -9px 8px;padding:0 10px;height:44px}.rust-main-layout{grid-template-columns:1fr}.rust-player-panel{display:none}.rust-craft-panel{grid-column:auto}.rust-grid{gap:3px}.rust-slot span{font-size:21px}.rust-slot small{font-size:5px}.rust-section-title strong,.rust-craft-panel h3{font-size:14px}}
