@@ -99,14 +99,14 @@ box(13,1,13,mats.metal,towerX,towerY+32,towerZ);
 box(1,9,1,mats.metal,towerX,towerY+37,towerZ);
 
 const player={x:0,z:0,y:0,vy:0,health:100,food:100,water:100,wood:0,stone:0,metal:0};
-const keys={};let started=false,locked=false,lastTick=performance.now(),noticeTimer=0;
+const keys={};let started=false,locked=false,inventoryOpen=false,lastTick=performance.now(),noticeTimer=0;
 const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);\nlet targetRefresh=0,currentTarget=null;
 function updateUI(){
  for(const k of ['health','food','water']){
   document.getElementById(k).textContent=Math.round(player[k]);
   document.getElementById(k+'-fill').style.width=player[k]+'%';
  }
- for(const k of ['wood','stone','metal'])document.getElementById(k).textContent=player[k];
+ for(const k of ['wood','stone','metal']){document.getElementById(k).textContent=player[k];document.getElementById('inv-'+k).textContent=player[k];}
  document.getElementById('coords').textContent='ОСТРОВ · '+Math.round(player.x)+' / '+Math.round(player.z);
 }
 function notify(message){
@@ -129,7 +129,7 @@ function collect(){
  resources.splice(resources.indexOf(item),1);
  notify('+'+item.amount+' · '+item.label);updateUI();
 }
-function craftAxe(){
+function toggleInventory(){\n inventoryOpen=!inventoryOpen;\n document.querySelector('#inventory-screen').style.display=inventoryOpen?'grid':'none';\n if(inventoryOpen){if(document.pointerLockElement)document.exitPointerLock();document.querySelector('#pause').style.display='none';}\n else if(started)renderer.domElement.requestPointerLock();\n}\ndocument.querySelector('#craft-axe').addEventListener('click',craftAxe);\nfunction craftAxe(){
  if(player.wood<80||player.stone<35){notify('Для каменного топора нужно 80 дерева и 35 камня');return}
  player.wood-=80;player.stone-=35;notify('Каменный топор создан — скоро добавим его в руки и усилим добычу');updateUI();
 }
@@ -137,14 +137,14 @@ function onKey(e,down){
  keys[e.code]=down;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(down&&e.code==='KeyE')collect();
- if(down&&e.code==='KeyC')craftAxe();
+ if(down&&e.code==='KeyC')craftAxe();\n if(down&&e.code==='Tab'&&started){e.preventDefault();toggleInventory();}
  if(down&&e.code==='Escape'&&started)document.querySelector('#pause').style.display=locked?'grid':'none';
 }
 addEventListener('keydown',e=>onKey(e,true));addEventListener('keyup',e=>onKey(e,false));
 renderer.domElement.addEventListener('click',()=>{if(started&&!locked)renderer.domElement.requestPointerLock()});
 document.addEventListener('pointerlockchange',()=>{
  locked=document.pointerLockElement===renderer.domElement;
- if(!locked&&started)document.querySelector('#pause').style.display='grid';
+ if(!locked&&started&&!inventoryOpen)document.querySelector('#pause').style.display='grid';
  else document.querySelector('#pause').style.display='none';
 });
 document.addEventListener('mousemove',e=>{
