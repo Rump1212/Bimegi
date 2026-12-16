@@ -61,19 +61,19 @@ ocean.rotation.x=-Math.PI/2;ocean.position.y=-7;scene.add(ocean);
 function addTree(x,z,scale=1){
  const groundY=terrainHeight(x,z);
  const g=new THREE.Group();g.position.set(x,groundY-1,z);g.scale.setScalar(scale);
- worldColliders.push({type:'circle',x,z,radius:0.95*scale,minY:groundY-1,maxY:groundY+7});
+ const collider={type:'circle',x,z,radius:0.95*scale,minY:groundY-1,maxY:groundY+7};worldColliders.push(collider);
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.65,.95,8,6),mats.trunk);trunk.position.y=4;g.add(trunk);
  const crown=new THREE.Mesh(new THREE.ConeGeometry(4.5,11,7),mats.leaf);crown.position.y=10;g.add(crown);
  const crown2=new THREE.Mesh(new THREE.ConeGeometry(3.4,8,7),mats.leaf2);crown2.position.y=15;g.add(crown2);
- scene.add(g);resources.push({object:g,type:'wood',amount:Math.round(55*scale),label:'Дерево'});
+ scene.add(g);resources.push({object:g,collider,type:'wood',amount:Math.round(55*scale),label:'Дерево'});
 }
 function addRock(x,z,scale=1){
  const groundY=terrainHeight(x,z);
  const g=new THREE.Group();g.position.set(x,groundY,z);g.scale.setScalar(scale);
- worldColliders.push({type:'circle',x,z,radius:4.5*scale,minY:groundY-3*scale,maxY:groundY+3*scale});
+ const collider={type:'circle',x,z,radius:4.5*scale,minY:groundY-3*scale,maxY:groundY+3*scale};worldColliders.push(collider);
  const body=new THREE.Mesh(new THREE.DodecahedronGeometry(3.2,0),mats.rock);body.scale.set(1.35,.8,1);g.add(body);
  const shard=new THREE.Mesh(new THREE.DodecahedronGeometry(1.6,0),mats.metal);shard.position.set(3,.8,1);g.add(shard);
- scene.add(g);resources.push({object:g,type:'stone',amount:Math.round(42*scale),label:'Камень'});
+ scene.add(g);resources.push({object:g,collider,type:'stone',amount:Math.round(42*scale),label:'Камень'});
 }
 // Dense forests and separate rocky resource zones across the much larger island.
 for(let i=0;i<430;i++){
@@ -167,6 +167,7 @@ function collect(){
  const item=findResource();
  if(!item){notify('Подойди ближе к дереву или камню и наведи прицел');return}
  player[item.type]+=item.amount;scene.remove(item.object);
+ const colliderIndex=worldColliders.indexOf(item.collider);if(colliderIndex!==-1)worldColliders.splice(colliderIndex,1);
  resources.splice(resources.indexOf(item),1);
  notify('+'+item.amount+' · '+item.label);updateUI();
 }
