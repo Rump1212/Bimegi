@@ -44,7 +44,7 @@ for(let ring=0;ring<=rings;ring++){
 }
 for(let ring=0;ring<rings;ring++)for(let s=0;s<segments;s++){
  const a=ring*segments+s,b=ring*segments+(s+1)%segments,c=(ring+1)*segments+s,d=(ring+1)*segments+(s+1)%segments;
- indices.push(a,c,b,b,c,d);
+ indices.push(a,b,c,b,d,c);
 }
 const terrainGeo=new THREE.BufferGeometry();
 terrainGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
