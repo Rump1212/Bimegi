@@ -100,7 +100,7 @@ box(1,9,1,mats.metal,towerX,towerY+37,towerZ);
 
 const player={x:0,z:0,y:0,vy:0,health:100,food:100,water:100,wood:0,stone:0,metal:0};
 const keys={};let started=false,locked=false,lastTick=performance.now(),noticeTimer=0;
-const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);
+const raycaster=new THREE.Raycaster(),center=new THREE.Vector2(0,0);\nlet targetRefresh=0,currentTarget=null;
 function updateUI(){
  for(const k of ['health','food','water']){
   document.getElementById(k).textContent=Math.round(player[k]);
