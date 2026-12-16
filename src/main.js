@@ -115,9 +115,16 @@ const torchCloth=new THREE.Mesh(new THREE.ConeGeometry(.075,.2,6),new THREE.Mesh
 torchCloth.position.set(0,.12,0);heldTorch.add(torchCloth);
 const torchGlow=new THREE.PointLight(0xffa64a,0,5);torchGlow.position.set(0,.18,0);heldTorch.add(torchGlow);
 heldTorch.position.set(.4,-.35,-.72);heldTorch.rotation.set(-.25,.1,-.12);viewItems.add(heldTorch);
+const heldAxe=new THREE.Group();
+const axeHandle=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.55,6),new THREE.MeshStandardMaterial({color:0x765034}));
+axeHandle.rotation.x=-.3;axeHandle.position.y=-.12;heldAxe.add(axeHandle);
+const axeHead=new THREE.Mesh(new THREE.DodecahedronGeometry(.13,0),new THREE.MeshStandardMaterial({color:0x858780,roughness:1}));
+axeHead.scale.set(1.35,.8,.65);axeHead.position.set(0,.12,0);heldAxe.add(axeHead);
+heldAxe.position.set(.4,-.36,-.72);heldAxe.rotation.set(-.25,.1,-.12);viewItems.add(heldAxe);
 function refreshHeldItem(){
  heldRock.visible=selectedSlot===0;
  heldTorch.visible=selectedSlot===1;
+ heldAxe.visible=selectedSlot===2&&!!itemBag.axe;
  torchGlow.intensity=selectedSlot===1?1.2:0;
 }
 refreshHeldItem();
