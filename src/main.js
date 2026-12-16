@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 // RAMP 0.2 — expanded island, procedural terrain and survival loop.
 const scene = new THREE.Scene();
@@ -110,7 +111,7 @@ box(13,1,13,mats.metal,towerX,towerY+32,towerZ);
 box(1,9,1,mats.metal,towerX,towerY+37,towerZ);
 
 const player={x:0,z:0,y:0,vy:0,health:100,food:100,water:100,wood:0,stone:0,metal:0};
-const itemBag={rock:1,torch:1,axe:0,craftedTorch:0};
+const itemBag={rock:1,torch:1,axe:0,craftedTorch:0,rpg:1,ak:1,shotgun:1};
 let selectedSlot=0;
 // Simple low-poly first-person starter items, attached to the camera.
 const viewItems=new THREE.Group();
@@ -132,10 +133,43 @@ axeHandle.rotation.x=-.3;axeHandle.position.y=-.12;heldAxe.add(axeHandle);
 const axeHead=new THREE.Mesh(new THREE.DodecahedronGeometry(.13,0),new THREE.MeshStandardMaterial({color:0x858780,roughness:1}));
 axeHead.scale.set(1.35,.8,.65);axeHead.position.set(0,.12,0);heldAxe.add(axeHead);
 heldAxe.position.set(.4,-.36,-.72);heldAxe.rotation.set(-.25,.1,-.12);viewItems.add(heldAxe);
+
+// GLB assets: loaded asynchronously so the island can start without waiting for models.
+const gltfLoader=new GLTFLoader();
+const heldModels={rpg:null,ak:null,shotgun:null};
+const heldModelPaths={
+ rpg:'./assets/rpg_rust.glb',
+ ak:'./assets/rust_ak-47_woodcraft.glb',
+ shotgun:'./assets/doublebarrelshotgunrust.glb'
+};
+function fitHeldModel(root){
+ const bounds=new THREE.Box3().setFromObject(root);
+ const size=bounds.getSize(new THREE.Vector3());
+ const maxAxis=Math.max(size.x,size.y,size.z)||1;
+ root.scale.setScalar(.72/maxAxis);
+ const fitted=new THREE.Box3().setFromObject(root);
+ const center=fitted.getCenter(new THREE.Vector3());
+ root.position.sub(center);
+ root.position.y-=fitted.min.y-center.y;
+}
+for(const [key,path] of Object.entries(heldModelPaths)){
+ gltfLoader.load(path,gltf=>{
+  const model=gltf.scene;
+  fitHeldModel(model);
+  model.position.add(new THREE.Vector3(.42,-.30,-.78));
+  model.rotation.y=Math.PI;
+  model.visible=false;
+  viewItems.add(model);
+  heldModels[key]=model;
+ },undefined,error=>console.warn('RAMP model load failed:',path,error));
+}
 function refreshHeldItem(){
  heldRock.visible=selectedSlot===0;
  heldTorch.visible=selectedSlot===1;
  heldAxe.visible=selectedSlot===2&&!!itemBag.axe;
+ if(heldModels.rpg)heldModels.rpg.visible=selectedSlot===3;
+ if(heldModels.ak)heldModels.ak.visible=selectedSlot===4;
+ if(heldModels.shotgun)heldModels.shotgun.visible=selectedSlot===5;
  torchGlow.intensity=selectedSlot===1?1.2:0;
 }
 refreshHeldItem();
@@ -186,10 +220,13 @@ function closeInventory(){
 }
 function toggleInventory(){if(inventoryOpen)closeInventory();else openInventory();}
 function updateBelt(){
- document.querySelectorAll('.belt-slot').forEach((el,i)=>el.classList.toggle('selected',i===selectedSlot));
+ const labels=[['🪨','КАМЕНЬ'],['🔥','ФАКЕЛ'],[itemBag.axe?'🪓':'—',itemBag.axe?'ТОПОР':'ПУСТО'],['🚀','RPG'],['🔫','AK'],['🔫','ДРОБОВИК']];
+ document.querySelectorAll('.belt-slot').forEach((el,i)=>{
+  el.classList.toggle('selected',i===selectedSlot);
+  const label=labels[i];
+  if(label){el.querySelector('span').textContent=label[0];el.querySelector('small').textContent=label[1];}
+ });
  refreshHeldItem();
- const slots=document.querySelectorAll('.belt-slot');
- if(slots[2]&&itemBag.axe){slots[2].querySelector('span').textContent='🪓';slots[2].querySelector('small').textContent='ТОПОР';}
 }
 document.querySelector('#craft-axe').addEventListener('click',craftAxe);
 document.querySelector('#craft-torch').addEventListener('click',craftTorch);
@@ -210,6 +247,9 @@ function renderInventory(){
  if(itemBag.rock>0)items.push(['🪨','КАМЕНЬ',itemBag.rock]);
  if(itemBag.torch>0)items.push(['🔥','ФАКЕЛ',itemBag.torch]);
  if(itemBag.axe>0)items.push(['🪓','КАМЕННЫЙ ТОПОР',itemBag.axe]);
+ if(itemBag.rpg>0)items.push(['🚀','РАКЕТНИЦА · МОДЕЛЬ',1]);
+ if(itemBag.ak>0)items.push(['🔫','AK · МОДЕЛЬ',1]);
+ if(itemBag.shotgun>0)items.push(['🔫','ДВУСТВОЛКА · МОДЕЛЬ',1]);
  if(player.wood>0)items.push(['🪵','ДЕРЕВО',player.wood]);
  if(player.stone>0)items.push(['🪨','КАМЕНЬ РЕСУРС',player.stone]);
  if(player.metal>0)items.push(['⛓','МЕТАЛЛ',player.metal]);
@@ -224,7 +264,7 @@ function onKey(e,down){
   else if(document.querySelector('#pause').style.display==='grid'){renderer.domElement.requestPointerLock();}
   return;
  }
- if(down&&/^Digit[1-6]$/.test(e.code)){selectedSlot=Number(e.code.slice(5))-1;if(selectedSlot===2&&!itemBag.axe)selectedSlot=0;updateBelt();}
+ if(down&&/^Digit[1-6]$/.test(e.code)){selectedSlot=Number(e.code.slice(5))-1;updateBelt();}
  keys[e.code]=down;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(down&&e.code==='KeyE')collect();
