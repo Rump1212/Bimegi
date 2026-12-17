@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>RAMP — Survival</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="start-screen">
+    <div class="start-panel">
+      <div class="logo">RAMP<span>.</span></div>
+      <div class="eyebrow">ISLAND SURVIVAL</div>
+      <h1>Выживание<br>начинается здесь</h1>
+      <p>Остров. Ресурсы. Никакой помощи.</p>
+      <button id="start-btn">НАЧАТЬ ИГРУ</button>
+      <div class="start-hint">WASD — движение · Мышь — обзор · E — собирать · TAB — инвентарь</div>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="mini-logo">RAMP<span>.</span></div>
+    <div class="status"><i></i> ВЫЖИВАНИЕ <b>ОНЛАЙН-МИР: ОДИНОЧНЫЙ</b></div>
+    <div id="clock">ДЕНЬ 01 · 08:00</div>
+  </header>
+  <section class="vitals">
+    <div class="vital"><span>❤</span><div><small>ЗДОРОВЬЕ</small><strong id="health">100</strong></div><div class="bar"><i id="health-bar"></i></div></div>
+    <div class="vital"><span>♨</span><div><small>ГОЛОД</small><strong id="food">100</strong></div><div class="bar"><i id="food-bar"></i></div></div>
+    <div class="vital"><span>◉</span><div><small>ЖАЖДА</small><strong id="water">100</strong></div><div class="bar"><i id="water-bar"></i></div></div>
+  </section>
+  <div id="crosshair"><i></i><b></b></div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div class="bottom-left"><span class="key">W A S D</span> ДВИЖЕНИЕ <span class="key">SHIFT</span> БЕГ</div>
+  <div class="hotbar" id="hotbar">
+    <div class="slot selected" data-slot="0"><em>1</em><span class="item-icon">🪨</span><b id="stone-count">0</b></div>
+    <div class="slot" data-slot="1"><em>2</em><span class="item-icon">🪵</span><b id="wood-count">0</b></div>
+    <div class="slot" data-slot="2"><em>3</em><span class="item-icon">🔦</span><b>1</b></div>
+    <div class="slot" data-slot="3"><em>4</em><span class="item-icon">🪓</span><b>0</b></div>
+    <div class="slot" data-slot="4"><em>5</em><span class="item-icon">🥫</span><b>0</b></div>
+  </div>
+  <div id="inventory" class="hidden">
+    <div class="inventory-window">
+      <div class="inventory-head"><div><small>ПЕРСОНАЖ</small><h2>Инвентарь</h2></div><button id="close-inventory">✕</button></div>
+      <div class="inventory-content">
+        <div class="character-card"><div class="silhouette">🧍</div><b>Выживший</b><small>Без экипировки</small></div>
+        <div class="items-panel"><h3>ПРЕДМЕТЫ</h3><div class="inventory-grid" id="inventory-grid"></div></div>
+      </div>
+      <div class="inventory-foot">TAB — закрыть инвентарь</div>
+    </div>
+  </div>
+  <div id="interaction-help">Найди дерево или камень и подойди ближе</div>
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
