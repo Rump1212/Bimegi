@@ -247,6 +247,10 @@ function updateBelt(){
   const label=labels[i];
   if(label){el.querySelector('span').textContent=label[0];el.querySelector('small').textContent=label[1];}
  });
+ document.querySelectorAll('.hud-slot').forEach((el,i)=>{
+  el.classList.toggle('selected',i===selectedSlot);
+  const label=labels[i];if(label)el.querySelector('span').textContent=label[0];
+ });
  refreshHeldItem();
 }
 updateBelt();
