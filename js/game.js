@@ -75,7 +75,7 @@ function buildCar(spec){
  damage=0;updateDamageUI();
 }
 function setCar(i){carIndex=(i+carSpecs.length)%carSpecs.length;document.getElementById('car-name').textContent=carSpecs[carIndex].name;document.getElementById('car-desc').textContent=carSpecs[carIndex].desc;buildCar(carSpecs[carIndex]);}
-document.getElementById('prev-car').onclick=()=>setCar(carIndex-1);document.getElementById('next-car').onclick=()=>setCar(carIndex+1);setCar(0);
+document.getElementById('prev-car').onclick=()=>setCar(carIndex-1);document.getElementById('next-car').onclick=()=>setCar(carIndex+1);setCar(0);\n// Show the selected vehicle as a slowly rotating showroom preview behind the main menu.\ncar.position.set(4.2,0,0);car.rotation.y=-0.55;
 
 const obstacles=[];
 function addBarrier(x,z,rot=0){const group=new THREE.Group();group.position.set(x,.5,z);group.rotation.y=rot;const block=new THREE.Mesh(new THREE.BoxGeometry(5,1,1),mat(0x9b9d96));group.add(block);for(let i=-2;i<=2;i++){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.32,1.02,1.02),mat(0xd9d3bb));stripe.position.x=i*.95;group.add(stripe);}scene.add(group);obstacles.push({mesh:group,r:3.1,type:'barrier'});}
@@ -92,7 +92,7 @@ function startGame(){started=true;paused=false;ui.menu.classList.add('hidden');u
 function resetCar(){const p=curve.getPoint(.015),t=curve.getTangentAt(.015).normalize();car.position.set(p.x,0,p.z);car.userData.yaw=Math.atan2(-t.z,t.x)+Math.PI/2;car.rotation.y=car.userData.yaw;car.userData.velocity=0;car.userData.yawRate=0;damage=0;updateDamageUI();toast('Автомобиль восстановлен');}
 function pauseGame(){if(!started)return;paused=true;ui.pause.classList.remove('hidden');document.exitPointerLock?.();}
 function resumeGame(){paused=false;ui.pause.classList.add('hidden');renderer.domElement.requestPointerLock?.();}
-function quitGame(){started=false;paused=false;ui.hud.classList.add('hidden');ui.pause.classList.add('hidden');ui.menu.classList.remove('hidden');document.exitPointerLock?.();}
+function quitGame(){started=false;paused=false;ui.hud.classList.add('hidden');ui.pause.classList.add('hidden');ui.menu.classList.remove('hidden');car.position.set(4.2,0,0);car.rotation.y=-0.55;document.exitPointerLock?.();}
 document.getElementById('start').onclick=startGame;document.getElementById('back-menu').onclick=pauseGame;document.getElementById('resume').onclick=resumeGame;document.getElementById('reset').onclick=resetCar;document.getElementById('quit').onclick=quitGame;
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'&&started){paused?resumeGame():pauseGame();}if(e.code==='KeyC'&&started&&!paused){cameraMode=(cameraMode+1)%3;toast(['КАМЕРА: ПОГОНЯ','КАМЕРА: ДАЛЬНЯЯ','КАМЕРА: КАПОТ'][cameraMode]);}});
 document.addEventListener('keyup',e=>keys[e.code]=false);
@@ -150,6 +150,6 @@ function updateCamera(dt){
  camera.position.lerp(camPos,1-Math.pow(.0008,dt));
  camera.lookAt(camTarget);
 }
-function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-last)/1000||0);last=t;elapsed+=dt;updateCar(dt);updateCamera(dt);renderer.render(scene,camera);}
-camera.position.set(0,7,14);camera.lookAt(0,0,0);animate(0);
+function animate(t){requestAnimationFrame(animate);const dt=Math.min(.04,(t-last)/1000||0);last=t;elapsed+=dt;updateCar(dt);if(!started){car.rotation.y+=dt*.22;camera.position.set(10,5.1,11);camera.lookAt(4.2,1.05,0);}else{updateCamera(dt);}renderer.render(scene,camera);}
+camera.position.set(10,5.1,11);camera.lookAt(4.2,1.05,0);animate(0);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));});
