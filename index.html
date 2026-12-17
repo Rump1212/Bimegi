@@ -1,58 +1,40 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>RAMP — Survival</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BIMEGI — Driving Simulator</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-  <div id="game"></div>
-  <div id="start-screen">
-    <div class="start-panel">
-      <div class="logo">RAMP<span>.</span></div>
-      <div class="eyebrow">ISLAND SURVIVAL</div>
-      <h1>Выживание<br>начинается здесь</h1>
-      <p>Остров. Ресурсы. Никакой помощи.</p>
-      <button id="start-btn">НАЧАТЬ ИГРУ</button>
-      <div class="start-hint">WASD — движение · Мышь — обзор · E — собирать · TAB — инвентарь</div>
+<div id="game"></div>
+<div id="menu" class="screen">
+  <div class="menu-card">
+    <div class="brand">BIMEGI<span>.</span></div><div class="tag">OPEN-WORLD DRIVING SIMULATOR</div>
+    <h1>Почувствуй<br>дорогу.</h1>
+    <p>Свободное вождение · Физика автомобиля · Испытания</p>
+    <div class="car-select">
+      <button id="prev-car" aria-label="Предыдущая машина">‹</button>
+      <div><small>ВЫБРАННЫЙ АВТОМОБИЛЬ</small><strong id="car-name">SPORT COUPE</strong><span id="car-desc">Задний привод · 320 л.с.</span></div>
+      <button id="next-car" aria-label="Следующая машина">›</button>
     </div>
+    <button id="start" class="primary">НАЧАТЬ ВОЖДЕНИЕ <span>→</span></button>
+    <div class="menu-foot">WASD — управление · SPACE — ручник · C — камера</div>
   </div>
-  <header class="topbar">
-    <div class="mini-logo">RAMP<span>.</span></div>
-    <div class="status"><i></i> ВЫЖИВАНИЕ <b>ОНЛАЙН-МИР: ОДИНОЧНЫЙ</b></div>
-    <div id="clock">ДЕНЬ 01 · 08:00</div>
-  </header>
-  <section class="vitals">
-    <div class="vital"><span>❤</span><div><small>ЗДОРОВЬЕ</small><strong id="health">100</strong></div><div class="bar"><i id="health-bar"></i></div></div>
-    <div class="vital"><span>♨</span><div><small>ГОЛОД</small><strong id="food">100</strong></div><div class="bar"><i id="food-bar"></i></div></div>
-    <div class="vital"><span>◉</span><div><small>ЖАЖДА</small><strong id="water">100</strong></div><div class="bar"><i id="water-bar"></i></div></div>
-  </section>
-  <div id="crosshair"><i></i><b></b></div>
-  <div id="prompt"></div>
+  <div class="menu-version">EARLY ACCESS <b>0.1.0</b></div>
+</div>
+<div id="hud" class="hidden">
+  <div class="hud-top"><div class="hud-brand">BIMEGI<span>.</span></div><div class="world-label"><i></i> FREE ROAM <b>·</b> HIGHLAND COUNTY</div><button id="back-menu">МЕНЮ <span>ESC</span></button></div>
+  <div class="telemetry">
+    <div class="speed"><strong id="speed">000</strong><span>KM/H</span></div>
+    <div class="gear"><small>GEAR</small><strong id="gear">N</strong></div>
+    <div class="rpm"><div class="rpm-head"><span>ENGINE RPM</span><b id="rpm-value">850</b></div><div class="rpm-track"><i id="rpm-bar"></i></div></div>
+  </div>
+  <div class="damage"><span>VEHICLE CONDITION</span><div class="condition"><i id="condition-bar"></i></div><b id="condition">100%</b></div>
+  <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE <kbd>SPACE</kbd> HANDBRAKE <kbd>C</kbd> CAMERA</div>
   <div id="toast"></div>
-  <div class="bottom-left"><span class="key">W A S D</span> ДВИЖЕНИЕ <span class="key">SHIFT</span> БЕГ</div>
-  <div class="hotbar" id="hotbar">
-    <div class="slot selected" data-slot="0"><em>1</em><span class="item-icon">🪨</span><b id="stone-count">0</b></div>
-    <div class="slot" data-slot="1"><em>2</em><span class="item-icon">🪵</span><b id="wood-count">0</b></div>
-    <div class="slot" data-slot="2"><em>3</em><span class="item-icon">🔦</span><b>1</b></div>
-    <div class="slot" data-slot="3"><em>4</em><span class="item-icon">🪓</span><b>0</b></div>
-    <div class="slot" data-slot="4"><em>5</em><span class="item-icon">🥫</span><b>0</b></div>
-  </div>
-  <div id="inventory" class="hidden">
-    <div class="inventory-window">
-      <div class="inventory-head"><div><small>ПЕРСОНАЖ</small><h2>Инвентарь</h2></div><button id="close-inventory">✕</button></div>
-      <div class="inventory-content">
-        <div class="character-card"><div class="silhouette">🧍</div><b>Выживший</b><small>Без экипировки</small></div>
-        <div class="items-panel"><h3>ПРЕДМЕТЫ</h3><div class="inventory-grid" id="inventory-grid"></div></div>
-      </div>
-      <div class="inventory-foot">TAB — закрыть инвентарь</div>
-    </div>
-  </div>
-  <div id="interaction-help">Найди дерево или камень и подойди ближе</div>
-  <script type="module" src="./js/game.js"></script>
-</body>
-</html>
+</div>
+<div id="pause" class="screen hidden"><div class="pause-card"><div class="brand">PAUSED<span>.</span></div><h2>Пауза</h2><button id="resume" class="primary">ПРОДОЛЖИТЬ</button><button id="reset">ВЕРНУТЬ МАШИНУ НА ДОРОГУ</button><button id="quit">В ГЛАВНОЕ МЕНЮ</button></div></div>
+<script type="module" src="./js/game.js"></script>
+</body></html>
