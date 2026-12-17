@@ -201,6 +201,10 @@ function updateUI(){
  for(const k of ['health','food','water']){
   document.getElementById(k).textContent=Math.round(player[k]);
   document.getElementById(k+'-fill').style.width=player[k]+'%';
+  const hudValue=document.getElementById('hud-'+k);
+  if(hudValue)hudValue.textContent=Math.round(player[k]);
+  const hudFill=document.querySelector('#hud-vitals .'+k+' i b');
+  if(hudFill)hudFill.style.width=Math.max(0,Math.min(100,player[k]))+'%';
  }
  for(const k of ['wood','stone','metal']){document.getElementById(k).textContent=player[k];document.getElementById('inv-'+k).textContent=player[k];}
  document.getElementById('coords').textContent='ОСТРОВ · '+Math.round(player.x)+' / '+Math.round(player.z);
