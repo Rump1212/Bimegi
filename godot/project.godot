@@ -1,0 +1,10 @@
+; BIMEGI — Godot 3.6 prototype
+config_version=4
+
+[application]
+config/name="BIMEGI"
+run/main_scene="res://scenes/main.tscn"
+
+[rendering]
+quality/driver/driver_name="GLES2"
+environment/default_clear_color=Color(0.55, 0.66, 0.68, 1)
