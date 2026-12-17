@@ -72,3 +72,33 @@
 .belt-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:1.15;background:#30332e;border:1px solid #77796d}.belt-slot.selected{border:2px solid #d5d3b8;background:#55584b}.belt-slot kbd{position:absolute;top:4px;left:5px;font-size:9px;color:#e3dfd1;background:none}.belt-slot span{font-size:25px}.belt-slot small{font-size:7px;color:#d0cbbb}
 @media(max-width:900px){.rust-main-layout{grid-template-columns:190px 1fr}.rust-craft-panel{grid-column:1/-1}.rust-doll{height:290px}.doll-leg{top:205px;height:90px}.doll-boot{top:287px}}
 @media(max-width:620px){#inventory-screen{padding:5px}.rust-inventory{padding:0 9px 12px;width:100%;max-height:98vh}.rust-topline{margin:0 -9px 8px;padding:0 10px;height:44px}.rust-main-layout{grid-template-columns:1fr}.rust-player-panel{display:none}.rust-craft-panel{grid-column:auto}.rust-grid{gap:3px}.rust-slot span{font-size:21px}.rust-slot small{font-size:5px}.rust-section-title strong,.rust-craft-panel h3{font-size:14px}}
+
+/* Rust-style in-game HUD based on the supplied reference */
+.topbar,.bottom,#hint{display:none!important}
+.status{position:absolute;top:auto;left:auto;right:24px;bottom:22px;display:none}
+#rust-hud{position:absolute;inset:0;pointer-events:none;z-index:2}
+#target-durability{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:170px;text-align:center;color:#fff;font-size:11px;font-weight:800;text-shadow:0 2px 4px #000;opacity:0}
+#target-durability i{display:block;height:7px;margin-top:5px;background:#ffffff55;border-radius:1px;overflow:hidden}
+#target-durability i b{display:block;width:46%;height:100%;background:#eee}
+#hud-hotbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(6,58px);gap:4px}
+.hud-slot{height:62px;position:relative;display:grid;place-items:center;background:rgba(35,42,39,.72);border:1px solid rgba(220,225,215,.42);box-shadow:0 2px 8px #0008}
+.hud-slot.selected{border:2px solid #e8e8d8;background:rgba(94,103,87,.82)}
+.hud-slot kbd{position:absolute;top:3px;left:5px;color:#eee;font:10px Arial;background:none;text-shadow:0 1px 3px #000}
+.hud-slot span{font-size:30px;filter:drop-shadow(0 2px 2px #000)}
+#hud-vitals{position:absolute;right:22px;bottom:22px;width:164px;display:flex;flex-direction:column;gap:4px}
+.vital{height:25px;display:grid;grid-template-columns:25px 1fr 54px;align-items:center;padding:0 7px;background:rgba(16,21,19,.7);color:white;text-shadow:0 1px 3px #000;font-size:12px}
+.vital-icon{font-size:17px;font-weight:900;text-align:center}
+.vital>i{height:100%;grid-column:2/4;grid-row:1;z-index:0;opacity:.75}
+.vital>i b{display:block;height:100%;width:100%}
+.vital>b{grid-column:3;grid-row:1;z-index:1;text-align:right;font-size:12px}
+.vital.health>i b{background:#75b84e}
+.vital.food>i b{background:#b4a34c}
+.vital.water>i b{background:#55a9c5}
+#notice{z-index:4}
+@media(max-width:600px){
+ #hud-hotbar{grid-template-columns:repeat(6, minmax(38px,52px));gap:2px;bottom:10px}
+ .hud-slot{height:52px}
+ #hud-vitals{right:8px;bottom:72px;width:132px}
+ .vital{height:22px}
+ #target-durability{top:18%}
+}
