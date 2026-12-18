@@ -11,3 +11,73 @@
 .avatar.mom .eyes:before{content:"";position:absolute;left:-5px;top:-4px;width:13px;height:13px;border:2px solid #543b42;border-radius:50%;box-shadow:19px 0 0 -2px transparent,19px 0 0 0 #543b42}
 .avatar.mom .belly:after{content:"";position:absolute;left:23px;top:24px;width:48px;height:70px;background:linear-gradient(145deg,#fff1d2,#f4a8c8);border:3px solid #ffffff99;border-radius:12px 12px 18px 18px;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
 .avatar.mom .belly:before{content:"";position:absolute;z-index:2;left:39px;top:48px;width:16px;height:12px;border-radius:50%;background:#ffdf72}
+
+
+/* Мобильная адаптация */
+html{min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(14px,env(safe-area-inset-bottom));overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;touch-action:manipulation}
+button{-webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none}
+select{min-height:44px}
+.tap-button{min-height:88px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(max-width:480px){
+  body{padding-top:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .app{width:100%;max-width:100%}
+  .header{gap:10px;margin-bottom:14px}
+  .header h1{font-size:clamp(19px,6vw,25px)}
+  .eyebrow{font-size:9px;letter-spacing:1.4px}
+  .wallet{padding:9px 11px;font-size:16px}
+  .intro{gap:8px;align-items:flex-start;padding:13px}
+  .intro h2{font-size:clamp(16px,4.7vw,19px)}
+  .intro p{font-size:12px;max-width:245px}
+  .best strong{font-size:24px}
+  .settings{gap:9px;padding:11px}
+  .settings label{min-width:calc(50% - 5px);font-size:9px}
+  .settings select{padding:10px 8px;font-size:12px}
+  .settings .button{min-height:46px}
+  .score-row{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:5px}
+  .score-card{padding:9px 3px}
+  .score-card span{font-size:11px}
+  .score-card strong,.clock strong{font-size:clamp(23px,7vw,29px)}
+  .clock small,.clock span{font-size:8px}
+  .arena{min-height:260px;padding:12px 4px 39px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
+  .fighter-name{font-size:11px;letter-spacing:1px}
+  .avatar-stage{height:150px;overflow:visible}
+  .avatar{transform:scale(calc(var(--size)*.72));transform-origin:bottom center}
+  .weight{font-size:11px}
+  .meter{width:85%;height:6px}
+  .versus{font-size:14px}
+  .arena-caption{font-size:8px;letter-spacing:1px}
+  .battle-controls{grid-template-columns:1fr;gap:11px}
+  .tap-button{width:100%;min-height:82px;font-size:23px;border-radius:15px}
+  .upgrade{padding:12px;grid-template-columns:1fr auto;align-items:center}
+  .upgrade>div{min-width:0}
+  .button-buy{padding:11px 9px;font-size:10px}
+  .power-line{grid-column:1/-1}
+  .result{padding:13px;gap:10px}
+  .result h2{font-size:18px}
+  footer{font-size:9px;padding:17px 4px}
+}
+@media(max-width:360px){
+  .brand-mark{width:42px;height:42px;font-size:24px;border-radius:14px}
+  .header h1{font-size:18px}
+  .wallet{padding:8px;font-size:14px}
+  .intro{padding:11px}
+  .intro p{font-size:11px}
+  .settings{padding:9px}
+  .arena{min-height:240px}
+  .avatar-stage{height:135px}
+  .avatar{transform:scale(calc(var(--size)*.64))}
+  .upgrade{grid-template-columns:1fr}
+  .button-buy{width:100%;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  body{padding-top:8px}
+  .header{margin-bottom:8px}
+  .intro{padding:9px 13px;margin-bottom:8px}
+  .settings{padding:8px;margin-bottom:8px}
+  .arena{min-height:205px}
+  .avatar-stage{height:115px}
+  .battle-controls{grid-template-columns:1fr 1fr}
+  .tap-button{min-height:76px}
+}
