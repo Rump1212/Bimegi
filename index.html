@@ -1,40 +1,52 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIMEGI — Driving Simulator</title>
-<link rel="stylesheet" href="./style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <title>President Guard — 3D Browser Prototype</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="game"></div>
-<div id="menu" class="screen">
-  <div class="menu-card">
-    <div class="brand">BIMEGI<span>.</span></div><div class="tag">OPEN-WORLD DRIVING SIMULATOR</div>
-    <h1>Почувствуй<br>дорогу.</h1>
-    <p>Свободное вождение · Физика автомобиля · Испытания</p>
-    <div class="car-select">
-      <button id="prev-car" aria-label="Предыдущая машина">‹</button>
-      <div><small>ВЫБРАННЫЙ АВТОМОБИЛЬ</small><strong id="car-name">SPORT COUPE</strong><span id="car-desc">Задний привод · 320 л.с.</span></div>
-      <button id="next-car" aria-label="Следующая машина">›</button>
-    </div>
-    <button id="start" class="primary">НАЧАТЬ ВОЖДЕНИЕ <span>→</span></button>
-    <div class="menu-foot">WASD — управление · SPACE — ручник · C — камера</div>
-  </div>
-  <div class="menu-version">EARLY ACCESS <b>0.1.0</b></div>
-</div>
-<div id="hud" class="hidden">
-  <div class="hud-top"><div class="hud-brand">BIMEGI<span>.</span></div><div class="world-label"><i></i> FREE ROAM <b>·</b> HIGHLAND COUNTY</div><button id="back-menu">МЕНЮ <span>ESC</span></button></div>
-  <div class="telemetry">
-    <div class="speed"><strong id="speed">000</strong><span>KM/H</span></div>
-    <div class="gear"><small>GEAR</small><strong id="gear">N</strong></div>
-    <div class="rpm"><div class="rpm-head"><span>ENGINE RPM</span><b id="rpm-value">850</b></div><div class="rpm-track"><i id="rpm-bar"></i></div></div>
-  </div>
-  <div class="damage"><span>VEHICLE CONDITION</span><div class="condition"><i id="condition-bar"></i></div><b id="condition">100%</b></div>
-  <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE <kbd>SPACE</kbd> HANDBRAKE <kbd>C</kbd> CAMERA</div>
-  <div id="toast"></div>
-</div>
-<div id="pause" class="screen hidden"><div class="pause-card"><div class="brand">PAUSED<span>.</span></div><h2>Пауза</h2><button id="resume" class="primary">ПРОДОЛЖИТЬ</button><button id="reset">ВЕРНУТЬ МАШИНУ НА ДОРОГУ</button><button id="quit">В ГЛАВНОЕ МЕНЮ</button></div></div>
-<script type="module" src="./js/game.js"></script>
-</body></html>
+  <main id="game-shell">
+    <div id="game-container" aria-label="3D игровая сцена"></div>
+
+    <section class="hud top-left">
+      <div class="eyebrow">ЗАДАНИЕ 01</div>
+      <div class="mission-title">ЗАЩИТИТЕ VIP</div>
+      <div class="hp-caption"><span>ЗДОРОВЬЕ VIP</span><strong id="hp-value">100 / 100</strong></div>
+      <div class="hp-track"><div id="hp-fill" class="hp-fill"></div></div>
+      <div class="objective" id="objective">Сопроводите VIP до безопасной зоны</div>
+    </section>
+
+    <section class="hud top-right">
+      <div class="status-row"><span class="status-dot"></span><span id="phase-label">ОЖИДАНИЕ</span></div>
+      <div class="phase-sub" id="phase-sub">Наблюдайте за предупреждающим лучом</div>
+      <div class="slow-chip" id="slow-chip">BULLET TIME: OFF</div>
+    </section>
+
+    <div class="center-warning" id="center-warning">ПЕРЕХВАТ!</div>
+
+    <section class="controls-hint">
+      <span><kbd>WASD</kbd> движение</span>
+      <span><kbd>SPACE</kbd> прыжок</span>
+      <span><kbd>E</kbd> / <kbd>SHIFT</kbd> перехват</span>
+      <span><kbd>CTRL</kbd> / <kbd>ПКМ</kbd> замедление</span>
+    </section>
+
+    <section class="result-overlay hidden" id="result-overlay">
+      <div class="result-card">
+        <div class="result-kicker">PRESIDENT GUARD</div>
+        <h1 id="result-title">МИССИЯ ВЫПОЛНЕНА</h1>
+        <p id="result-text">VIP добрался до безопасной зоны.</p>
+        <button id="restart-button" type="button">ПЕРЕЗАПУСТИТЬ РАУНД</button>
+      </div>
+    </section>
+
+    <div class="loading" id="loading">ЗАГРУЗКА 3D-СЦЕНЫ…</div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
