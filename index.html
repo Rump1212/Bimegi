@@ -24,6 +24,9 @@
       <label>ДЛИТЕЛЬНОСТЬ
         <select id="duration"><option value="30">30 секунд</option><option value="60" selected>60 секунд</option><option value="90">90 секунд</option></select>
       </label>
+      <label>ТВОЙ ПЕРСОНАЖ
+        <select id="characterChoice"><option value="normal">Обычный герой</option><option value="mom">Мама Кирилла</option></select>
+      </label>
       <label>СЛОЖНОСТЬ БОТА
         <select id="difficulty"><option value="easy">Лёгкая</option><option value="normal" selected>Обычная</option><option value="hard">Сложная</option></select>
       </label>
@@ -39,7 +42,7 @@
     <section class="arena panel" id="arena">
       <div class="arena-glow"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
       <div class="fighter fighter-player">
-        <div class="fighter-name">ИГРОК</div>
+        <div class="fighter-name" id="playerName">ИГРОК</div>
         <div class="avatar-stage"><div class="avatar pink" id="playerAvatar"><div class="hair"></div><div class="eyes"><i></i><i></i></div><div class="smile"></div><div class="arms"></div><div class="belly"></div><div class="legs"><i></i><i></i></div></div></div>
         <div class="weight" id="playerWeight">50.0 кг</div><div class="meter"><i id="playerMeter"></i></div>
       </div>

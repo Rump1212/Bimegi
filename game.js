@@ -8,6 +8,11 @@
   let timerId = null, botId = null;
   const difficulty = { easy: [2.4, 3.4], normal: [4.1, 5.4], hard: [6.0, 7.6] };
   const cost = () => 25 * power;
+  function setCharacter() {
+    const isMom = $('characterChoice').value === 'mom';
+    $('playerAvatar').classList.toggle('mom', isMom);
+    $('playerName').textContent = isMom ? 'МАМА КИРИЛЛА' : 'ИГРОК';
+  }
   const weight = taps => 50 + taps * 0.35;
   const size = taps => Math.min(1.95, 1 + taps / 220);
   function update() {
@@ -47,6 +52,8 @@
     player += power; update();
     const avatar = $('playerAvatar'); avatar.classList.remove('bounce'); void avatar.offsetWidth; avatar.classList.add('bounce');
   }
+  $('characterChoice').addEventListener('change', setCharacter);
+  setCharacter();
   $('tap').addEventListener('click', tap);
   document.addEventListener('keydown', e => { if (e.code === 'Space' && running) { e.preventDefault(); tap(); } });
   $('start').addEventListener('click', start);
